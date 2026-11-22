@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="345" viewBox="0 0 1160 345" font-family="Noto Sans CJK KR, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="345" fill="#ffffff"/>
+
+  <!-- Boot box -->
+  <rect x="30" y="30" width="260" height="170" rx="10" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <path d="M 40 30 H 280 A 10 10 0 0 1 290 40 V 72 H 30 V 40 A 10 10 0 0 1 40 30 Z" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <text x="160" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">Boot 주소</text>
+  <text x="160" y="106" text-anchor="middle" font-size="16" fill="#1f2937">전원 인가 전</text>
+  <text x="160" y="130" text-anchor="middle" font-size="16" fill="#1f2937">raw data가 있는 위치</text>
+  <text x="160" y="170" text-anchor="middle" font-size="14" fill="#6b7280">Flash, ROM 등 비휘발성 메모리</text>
+
+  <!-- Load box -->
+  <rect x="450" y="30" width="260" height="170" rx="10" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <path d="M 460 30 H 700 A 10 10 0 0 1 710 40 V 72 H 450 V 40 A 10 10 0 0 1 460 30 Z" fill="#dbeafe" stroke="#374151" stroke-width="2"/>
+  <text x="580" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">Load 주소</text>
+  <text x="580" y="106" text-anchor="middle" font-size="16" fill="#1f2937">로더가 raw data를</text>
+  <text x="580" y="130" text-anchor="middle" font-size="16" fill="#1f2937">놓는 위치</text>
+  <text x="580" y="170" text-anchor="middle" font-size="14" fill="#6b7280">load image</text>
+
+  <!-- Run box -->
+  <rect x="870" y="30" width="260" height="170" rx="10" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <path d="M 880 30 H 1120 A 10 10 0 0 1 1130 40 V 72 H 870 V 40 A 10 10 0 0 1 880 30 Z" fill="#dcfce7" stroke="#374151" stroke-width="2"/>
+  <text x="1000" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">Run 주소</text>
+  <text x="1000" y="106" text-anchor="middle" font-size="16" fill="#1f2937">실행 중 객체가</text>
+  <text x="1000" y="130" text-anchor="middle" font-size="16" fill="#1f2937">있어야 하는 위치</text>
+  <text x="1000" y="170" text-anchor="middle" font-size="14" fill="#6b7280">모든 심볼 참조가 가리키는 주소</text>
+
+  <!-- Arrow 1: Boot -> Load (bootloader) -->
+  <line x1="296" y1="122" x2="442" y2="122" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="370" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">부트로더</text>
+  <text x="370" y="148" text-anchor="middle" font-size="14" fill="#374151">boot → load 복사</text>
+  <text x="370" y="168" text-anchor="middle" font-size="14" fill="#374151">이후 진입점으로 분기</text>
+
+  <!-- Arrow 2: Load -> Run (application) -->
+  <line x1="716" y1="122" x2="862" y2="122" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="790" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">애플리케이션</text>
+  <text x="790" y="148" text-anchor="middle" font-size="14" fill="#374151">load ≠ run인 섹션만</text>
+  <text x="790" y="168" text-anchor="middle" font-size="14" fill="#374151">명시적으로 복사</text>
+
+  <!-- Who decides -->
+  <text x="160" y="232" text-anchor="middle" font-size="13" fill="#6b7280">정하는 곳</text>
+  <text x="160" y="254" text-anchor="middle" font-size="15" fill="#1f2937">부트로더와 프로그램의 약속</text>
+  <text x="160" y="274" text-anchor="middle" font-size="13" fill="#6b7280">(object 파일에 기록되지 않음)</text>
+
+  <text x="580" y="232" text-anchor="middle" font-size="13" fill="#6b7280">정하는 곳</text>
+  <text x="580" y="254" text-anchor="middle" font-size="15" fill="#1f2937">링커 명령 파일</text>
+
+  <text x="1000" y="232" text-anchor="middle" font-size="13" fill="#6b7280">정하는 곳</text>
+  <text x="1000" y="254" text-anchor="middle" font-size="15" fill="#1f2937">링커 명령 파일</text>
+
+  <!-- Footer note -->
+  <line x1="30" y1="298" x2="1130" y2="298" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="580" y="326" text-anchor="middle" font-size="14" fill="#4b5563">load 주소와 run 주소가 같은 섹션은 부트로더가 복사를 마친 시점에 이미 run 위치에 있으므로, 애플리케이션이 다시 복사하지 않습니다.</text>
+</svg>
