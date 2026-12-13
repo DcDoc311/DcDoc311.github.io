@@ -102,7 +102,7 @@ FSM에는 출력을 만드는 방식이 하나 더 있습니다. 출력이 현�
 
 그래서 코드에서도 `CLR`은 `sync_proc`에, `TOG_EN`은 `comb_proc`에 들어갑니다.
 
-### 1.4 Listing 7.1 해부: PS와 NS
+### 1.4 Listing 7.1: PS와 NS
 
 ```vhdl
 architecture fsm1 of my_fsm1 is
@@ -186,7 +186,7 @@ case PS is
 
 `state_type`의 값은 ST0, ST1 두 개뿐이라 이 예제에서는 이미 모든 경우를 덮었고, 문법상으로는 없어도 됩니다. 하지만, 교재에서는 "완전성을 위한 좋은 코딩 관행"이라고 설명합니다. 실제 의미는 **정의되지 않은 상태에 빠졌을 때 알려진 상태로 돌아오게 하는 것**입니다(1.9절).
 
-### 1.7 코드 리뷰: sync_proc의 sensitivity list
+### 1.7 sync_proc의 sensitivity list
 
 Listing 7.1의 `sync_proc`는 `process(CLK, NS, CLR)`입니다. **NS는 필요 없습니다.**
 
@@ -269,9 +269,9 @@ one-hot에서는 **"0000"도 잘못된 패턴**입니다(1이 하나도 없음).
 > - **왜 중요한가:** 항공·우주 장비에서는 방사선 때문에 플립플롭 값이 저절로 뒤집히는 일(SEU, Single Event Upset)이 생길 수 있습니다. 그래서 잘못된 상태에서 복구하는 회로가 특히 중요합니다.
 > - **리셋:** Vivado 문서(UG901)는 FSM에 비동기 리셋보다 **동기 리셋**을 권장합니다. 교재 예제는 비동기 리셋(`CLR`)을 쓰므로, Vivado로 실제 설계할 때는 이 점을 기억해 두면 좋습니다.
 
-### 1.10 C 펌웨어의 switch-case 상태 머신과 비교
+### 1.10 C 의 switch-case 상태 머신과 비교
 
-임베디드 C 개발자라면 `switch-case` 상태 머신을 많이 써 봤을 겁니다. 모양은 비슷하지만 동작은 꽤 다릅니다.
+C 개발자라면 `switch-case` 상태 머신을 많이 써 봤을 겁니다. 모양은 비슷하지만 동작은 꽤 다릅니다.
 
 | | C `switch-case` FSM | VHDL FSM |
 |---|---|---|
@@ -431,7 +431,7 @@ u4:  gen_parity_check generic map (n => 4)  port map (x => in4,  y => par4);
 u32: gen_parity_check generic map (n => 32) port map (x => in32, y => par32);
 ```
 
-### 2.7 코드 리뷰: 교재 Listing 8.7의 오류
+### 2.7 교재 Listing 8.7의 오류
 
 교재의 Listing 8.7(4비트 패리티 체크)은 그대로는 **컴파일되지 않습니다.** 
 
