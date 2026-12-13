@@ -1,0 +1,37 @@
+/* category-posts: 카테고리 글 목록 (얇은 한 줄, 한 행에 하나) */
+.category-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.category-posts .cp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.category-posts .cp-item:hover {
+  background: #f8fafc;
+  border-color: #d1d5db;
+}
+.category-posts .cp-title { font-weight: 600; }
+.category-posts .cp-date {
+  flex: none;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* 다크 모드 */
+.category-posts .cp-item:is(html[class~="dark"] *) { border-color: #262626; }
+.category-posts .cp-item:hover:is(html[class~="dark"] *) {
+  background: #171717;
+  border-color: #404040;
+}
+.category-posts .cp-date:is(html[class~="dark"] *) { color: #9ca3af; }

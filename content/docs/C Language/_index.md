@@ -19,3 +19,6 @@ C 언어의 동작 원리를 표준 명세 기반으로 다룹니다.
 {{< card title="전처리와 번역" subtitle="Translation Phases, Macro, Conditional Compilation" icon="document-text" >}}
 {{< card title="표준 라이브러리" subtitle="libc, 런타임 초기화, 시스템 인터페이스" icon="library" >}}
 {{< /cards >}}
+
+## POST
+{{< category-posts "C_Language" >}}

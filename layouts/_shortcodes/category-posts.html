@@ -1,0 +1,14 @@
+{{- $category := .Get 0 -}}
+{{- $posts := where site.RegularPages "Params.categories" "intersect" (slice $category) -}}
+{{- if $posts -}}
+<div class="category-posts not-prose">
+  {{- range $posts.ByDate.Reverse -}}
+  <a class="cp-item" href="{{ .RelPermalink }}">
+    <span class="cp-title">{{ .Title }}</span>
+    <span class="cp-date">{{ .Date.Format "2006-01-02" }}</span>
+  </a>
+  {{- end -}}
+</div>
+{{- else -}}
+<p>아직 작성된 글이 없습니다.</p>
+{{- end -}}

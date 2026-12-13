@@ -4,7 +4,7 @@ title = "Below the Line"
 theme = "hextra"
 
 [pagination]
-	paginate = 10
+	pagerSize = 10
 
 [params]
   description = "Low-level, Embedded, Linker notes"
@@ -19,6 +19,10 @@ theme = "hextra"
     name = "Docs"
     url = "/docs/"
     weight = 1
+  [[menu.main]]
+    name = "Categories"
+    url = "/categories/"
+    weight = 2
 
 [taxonomies]
   category = "categories"
